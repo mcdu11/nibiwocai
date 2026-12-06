@@ -1,3 +1,4 @@
+import { vi as jest } from "vitest";
 import React from "react";
 import ReactDOM from "react-dom";
 import { Simulate, act } from "react-dom/test-utils";
@@ -28,7 +29,6 @@ describe("App integration", () => {
   });
 
   afterEach(() => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.unmountComponentAtNode(container);
     });
@@ -37,7 +37,6 @@ describe("App integration", () => {
   });
 
   test("clicking the timer toggles the countdown", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
@@ -58,7 +57,6 @@ describe("App integration", () => {
   });
 
   test("pressing the timer again halts the countdown", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
@@ -83,7 +81,6 @@ describe("App integration", () => {
   });
 
   test("clicking 正确 records the current word and advances", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
@@ -105,7 +102,6 @@ describe("App integration", () => {
   });
 
   test("clicking 跳过 records pass=undefined", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
@@ -122,7 +118,6 @@ describe("App integration", () => {
   });
 
   test("提前结束本轮 button opens the game-over modal mid-round", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
@@ -148,7 +143,6 @@ describe("App integration", () => {
   });
 
   test("game-over modal appears when the timer runs out", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
@@ -170,7 +164,6 @@ describe("App integration", () => {
   });
 
   test("undo restores the previous word", () => {
-    // eslint-disable-next-line testing-library/no-unnecessary-act
     act(() => {
       ReactDOM.render(<App />, container);
     });
